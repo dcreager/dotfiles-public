@@ -29,6 +29,8 @@ include "%L"
 <Multi_key> <f> <a>                 : "∀" U2200   # for all
 <Multi_key> <t> <e>                 : "∃" U2203   # there exists
 
+<Multi_key> <bracketright> <backslash> : "¦" U00A6   # broken vertical bar
+
 <Multi_key> <bracketleft> <bar>     : "⟦" U27E6   # Left double bracket
 <Multi_key> <bar> <bracketright>    : "⟧" U27E7   # Right double bracket
 <Multi_key> <less> <period>         : "⟨" U27E8   # Left angle bracket

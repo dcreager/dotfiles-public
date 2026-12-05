@@ -103,6 +103,16 @@ usually serialize on Cargo's workspace lock.
 
 ## Code and design preferences
 
+### Follow existing code conventions
+
+Before implementing or changing code, read representative neighboring code and
+follow its naming, structure, documentation, and testing conventions. When the user
+makes changes, read them before acknowledging or building on them. Apply requested
+corrections consistently to analogous code within the task's scope, rather than
+requiring the user to point out each occurrence. Existing code should remain the
+authoritative examples; avoid duplicating its conventions in a parallel style
+specification.
+
 ### Keep comments concise and rationale-focused
 
 Omit comments that merely narrate incidental implementation details. Explain the

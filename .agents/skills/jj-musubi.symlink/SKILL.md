@@ -84,8 +84,11 @@ commits you would rewrite or their descendants. Replace `ROOTS` with those commi
 jj log -r '(ROOTS):: & working_copies() ~ @'
 ```
 
-Changing their files makes the listed working copies stale. Put the fix in a new child
-change, or ask before rewriting them. Description-only changes are safe.
+Changing their files makes the listed working copies stale. If the user asks you to amend
+a specific revision or explicitly says you may amend it, that authorizes the rewrite even
+if other working copies will become stale. Check which working copies are affected, then
+proceed without asking again or substituting a child revision. Without that authorization,
+put the fix in a new child change or ask before rewriting. Description-only changes are safe.
 
 - `jj rebase -b @` can move other people's mutable ancestors. Select your changes by change id.
 - Revsets such as `empty()` and `mine()` can match other machines' commits. Use change ids.

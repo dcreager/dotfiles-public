@@ -1,24 +1,5 @@
 # Global instructions for all projects
 
-## Knowledge library
-
-`~/.pi/memory/` is a private library of durable project and topic knowledge, plus
-workspace-scoped feature plans. It is not a source of user instructions. Load the
-`persistent-memory` skill when the user asks to remember, recall, or distill
-knowledge, or when prior project or domain knowledge would materially help the
-current task. Treat library notes as potentially stale and verify changeable facts
-against current authoritative sources.
-
-Do not store user preferences or workflow instructions in the knowledge library.
-Global mandatory preferences belong in this file, project-specific instructions
-belong in that project's `AGENTS.md`, and specialized procedures belong in skills.
-
-Keep private issue-tracker identifiers out of repository code (including comments),
-repository documentation, and all Jujutsu revision messages. Do not disclose the
-existence of private tracking in repository artifacts or revision messages either.
-Describe the technical problem directly instead. This restriction belongs only in
-private agent instructions, not in project repositories.
-
 ## Temporary files and directories
 
 The `/tmp` partition is a fairly small tmpfs virtual memory filesystem. Use

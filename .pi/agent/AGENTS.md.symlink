@@ -39,10 +39,11 @@ control operations and never invoke `git` without confirming first.
 
 Never edit a working copy without first creating your own revision. Do not use
 `jj edit` on an existing revision except for rebase conflict resolution as
-described below. Create a new revision with `jj new`; use `jj new -A @` when
-downstream revisions should incorporate the change, or plain `jj new` for a
-throwaway revision that downstream revisions should not inherit. Describe each
-revision with a specific `[π]`-prefixed message.
+described below, or unless otherwise instructed by the user. Create a new
+revision with `jj new`; use `jj new -A @` when downstream revisions should
+incorporate the change, or plain `jj new` for a throwaway revision that
+downstream revisions should not inherit. Describe each revision with a specific
+`[π]`-prefixed message.
 
 The exception to the `jj edit` rule is resolving conflicts in a rebased stack.
 This includes both revisions marked `(conflict)` and conceptual or semantic

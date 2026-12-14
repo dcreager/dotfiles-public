@@ -58,14 +58,6 @@ bookmark; do not rename existing workspaces merely to enforce this preference.
 Use `jj diff --git` for git-style diffs and `jj diff --stat` for summaries. Plain
 `jj diff` uses the user's custom renderer and can be misleading.
 
-## Feature plans
-
-Before substantive agent-led feature planning or implementation, load the
-`feature-plan` skill. When drafting, pressure-testing, or substantially revising a
-plan, also load the `grill-plan` skill. Those skills are authoritative for plan
-discovery, storage, lifecycle, and handoff; do not invent or duplicate a separate
-planning workflow.
-
 ## Testing
 
 Test important user-visible behavior or meaningful caller-visible contracts, not
@@ -106,25 +98,7 @@ temporary work that must be resolved on the current feature branch; an ordinary
 ### Prefer focused, minimal implementation diffs
 
 Avoid unrelated changes. When several approaches are otherwise sound, generally
-prefer the smaller diff. Do not add trivial accessors for identically named fields;
-expose fields at the narrow visibility callers need when no extra invariant or
-behavior justifies a method.
-
-Do not rename an existing method unless its old name has become inaccurate. When
-generalizing an API with many callers, consider retaining the simple method as a
-shim around a new general method; with only a few callers, update the existing
-method and callers instead of adding compatibility machinery.
-
-Do not merge distinct match arms merely to remove duplication when they differ in
-argument order, arity, or implementation. Prefer separate direct arms over flags,
-argument reshuffling, or nested dispatch. Minimality never overrides correctness,
-accurate naming, necessary refactoring, or an agreed design.
-
-### Prefer direct function signatures
-
-Do not group arguments into a context struct, tuple, or wrapper solely to reduce a
-parameter count or satisfy `clippy::too_many_arguments`. Keep the direct signature
-and use `#[expect(clippy::too_many_arguments)]` when suppression is needed.
+prefer the smaller diff.
 
 ### Preserve documented invariants
 
@@ -132,18 +106,3 @@ Treat assertions backed by invariant comments as requirements. If new work viola
 one, fix the code producing the invalid state rather than replacing the assertion
 with a silent fallback. If evidence suggests the invariant itself is wrong,
 explain that evidence and ask before weakening it.
-
-### Preserve conceptual coherence when changing representations
-
-A simplification should remove conceptual work by exploiting the new invariant;
-moving the same decisions into a helper is not a meaningful simplification by
-itself. When removing a representation state, carry the new model through callers
-instead of recreating that state with optional-style helpers, provenance wildcards,
-or scattered sentinels.
-
-If tests appear to require those workarounds, first check whether their construction
-API can express the intended distinction. Improve that API and make expectations
-explicit before concluding that the removed state is necessary. Prefer clearly
-named constructors for frequently used logical identities, while distinguishing
-mathematical identity handling from accidental inference or metadata behavior.
-

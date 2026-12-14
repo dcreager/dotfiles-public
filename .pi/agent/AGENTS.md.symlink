@@ -13,6 +13,11 @@ authenticated, and you do not have permission to perform actions requiring GitHu
 login. If GitHub access is necessary, make direct HTTP calls to the API with
 `curl`.
 
+Prefer `uv` when running throwaway Python snippets. Try to use only the Python
+stdlib if at all possible. If external Python packages are needed, obtain
+permission from the user first, and use inline script metadata (PEP 723) to
+specify them.
+
 Do **not** install new tools without confirming first. Do not download arbitrary
 programs and run them, even from the temporary directory.
 

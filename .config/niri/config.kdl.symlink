@@ -1,7 +1,7 @@
 prefer-no-csd
 spawn-at-startup "kanshi"
 spawn-at-startup "waybar"
-spawn-at-startup "env" "GTK_IM_MODULE=simple" "ghostty"
+spawn-at-startup "env" "GTK_IM_MODULE=simple" "ghostty" "--command=direct:tmux new-session -A -s default"
 spawn-at-startup "xwayland-satellite"
 
 hotkey-overlay {
